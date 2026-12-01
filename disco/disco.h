@@ -11,5 +11,7 @@ struct Disco
 
 void iniciarDisco(Disco &disco, int bloqueKB, long long cantidadBloques);
 long long contarBloquesLibres(const Disco &disco);
+long long mayorEspacioLibre(const Disco &disco);
+double calcularFragmentacion(const Disco &disco);
 
 #endif

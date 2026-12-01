@@ -169,6 +169,7 @@ int main()
 
             cout << "Archivos almacenados: " << archivos.size() << endl;
             cout << "Bloques libres restantes: " << contarBloquesLibres(disco) << endl;
+            cout << "Fragmentacion Externa: " << calcularFragmentacion(disco) << "%" << endl;
             proximaCreacion += std::chrono::seconds(2);
         }
 
@@ -199,6 +200,7 @@ int main()
                 cout << "Archivos eliminados: " << archivosEliminados << endl;
                 cout << "Archivos almacenados: " << archivos.size() << endl;
                 cout << "Bloques libres restantes: " << contarBloquesLibres(disco) << endl;
+                cout << "Fragmentacion Externa: " << calcularFragmentacion(disco) << "%" << endl;
             }
 
                   proximaEliminacion += std::chrono::seconds(5);
