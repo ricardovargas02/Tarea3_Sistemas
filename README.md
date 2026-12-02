@@ -10,6 +10,9 @@
 
 Simulador de asignación de archivos en disco desarrollado en C++17 en un entorno UNIX (Linux). Permite comparar los mecanismos de asignación contigua, enlazada e indexada mediante la creación, eliminación y acceso a archivos simulados, sin almacenar datos reales en un dispositivo.
 
+## Link del video
+
+https://drive.google.com/file/d/1RRhhbObh-QfRoQJUcyPImbiEwhz1m8wX/view
 
 ## Compilación y ejecución
 
