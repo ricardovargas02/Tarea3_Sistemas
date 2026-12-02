@@ -136,13 +136,39 @@ int main()
                 creado = asignarIndexada(disco, nuevoArchivo, siguienteId, tamanoArchivo);
             }
 
+           
             if (!creado)
             {
+                long long bloquesLibres = contarBloquesLibres(disco);
+
                 cout << "\nNo se pudo crear el archivo." << endl;
                 cout << "Tamano solicitado: " << tamanoArchivo << " KB" << endl;
-                cout << "Bloques libres restantes: " << contarBloquesLibres(disco) << endl;
+                cout << "Bloques libres restantes: " << bloquesLibres << endl;
+
+                if (mecanismo == 1)
+                {
+                    long long bloquesNecesarios =
+                        (static_cast<long long>(tamanoArchivo) + disco.tamanoBloqueKB - 1)
+                        / disco.tamanoBloqueKB;
+
+                    if (bloquesLibres >= bloquesNecesarios &&
+                        mayorEspacioLibre(disco) < bloquesNecesarios)
+                    {
+                        cout << "Motivo de termino: Fragmentacion externa" << endl;
+                    }
+                    else
+                    {
+                        cout << "Motivo de termino: Espacio insuficiente" << endl;
+                    }
+                }
+                else
+                {
+                    cout << "Motivo de termino: Espacio insuficiente" << endl;
+                }
+
                 break;
             }
+
 
             archivos.push_back(nuevoArchivo);
             siguienteId++;
