@@ -303,9 +303,32 @@ int main()
         std::this_thread::sleep_for(std::chrono::milliseconds(100));
     }
 
+    long long bloquesTotales = disco.bloques.size();
+    long long bloquesLibresFinales = contarBloquesLibres(disco);
+    long long bloquesOcupadosFinales = bloquesTotales - bloquesLibresFinales;
+
+    double utilizacion = static_cast<double>(bloquesOcupadosFinales) / bloquesTotales * 100.0;
+
+    double promedioAccesos = 0.0;
+
+    if (cantidadAccesos > 0)
+    {
+        promedioAccesos = static_cast<double>(totalAccesos) / cantidadAccesos;
+    }
+
     cout << "\n=== Simulacion finalizada ===" << endl;
+    cout << "\n=== Estadisticas finales ===" << endl;
+    cout << "Bloques totales: " << bloquesTotales << endl;
+    cout << "Bloques ocupados: " << bloquesOcupadosFinales << endl;
+    cout << "Bloques libres: " << bloquesLibresFinales << endl;
+    cout << "Utilizacion del disco: " << utilizacion << "%" << endl;
+    cout << "Archivos creados: " << siguienteId - 1 << endl;
+    cout << "Archivos eliminados: " << archivosEliminados << endl;
+    cout << "Archivos activos: " << archivos.size() << endl;
+    cout << "Fragmentacion externa: " << calcularFragmentacion(disco) << "%" << endl;
     cout << "Solicitudes de acceso realizadas: " << cantidadAccesos << endl;
     cout << "Total de accesos al disco: " << totalAccesos << endl;
+    cout << "Promedio de accesos: " << promedioAccesos << endl;
 
     return 0;
 
